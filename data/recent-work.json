@@ -1,7 +1,13 @@
 [
   {
+    "date": "2026-11-29",
+    "title": "Autonomous Goal Daemon, Photogrammetry Upload App & Router Rollback Guard",
+    "category": "devops",
+    "summary": "Deployed a self-managing autonomous goal daemon (systemd service, Git-backed task diary, headless agent workers) that drove 40 work cycles and completed 17 goals on an open-source RTS/MOBA game project, spanning engine/simulation features and procedural sprite and 3D asset generation. Built and shipped a new photogrammetry video-upload web app end to end - source repo, CI-built container image, and git-ops cluster manifests - then extended it to accept 3D mesh uploads. Also authored a commit-confirmed auto-rollback safety toolkit for network-router config changes."
+  },
+  {
     "date": "2026-11-28",
-    "title": "Hivemind RTS/MOBA Game \u2014 Sim, Server & Replay Renderer",
+    "title": "Hivemind RTS/MOBA Game — Sim, Server & Replay Renderer",
     "category": "app-dev",
     "summary": "Built out the Hivemind 2.5D isometric RTS/MOBA game project: implemented a Godot C# headless sim with worker neural network and champion AI, a stdlib-only WebSocket game server with streaming and E2E tests, and an MP4 replay renderer with realtime tick cadence, interpretable HUD, event feed, phase banner, and a 2-3 minute summary video mode. Published multiple commits to the Gitea repo including game design docs covering factions, races, match lifecycle, and regicide win conditions. Also completed a full teardown of the slow-inference service, removing its Gitea repo, local tree, cron jobs, and all stale cross-references."
   },
@@ -127,7 +133,7 @@
   },
   {
     "date": "2026-11-04",
-    "title": "OOB Session Summary Pipeline \u2014 LLM-Driven Summaries",
+    "title": "OOB Session Summary Pipeline — LLM-Driven Summaries",
     "category": "infra",
     "summary": "Rewrote the out-of-band session summary script to gather non-cron, non-channel sessions with per-session digests instead of posting a mechanical dump. Converted the cron job from script-only to an LLM agent that produces real 1-2 sentence summaries and posts them to the forum. Verified end-to-end covering 47 sessions; docs and forum overrides committed and pushed."
   },
@@ -163,20 +169,14 @@
   },
   {
     "date": "2026-10-20",
-    "title": "Rayobrowse Session Store \u2014 Keyed Persistent Browser Sessions",
+    "title": "Rayobrowse Session Store — Keyed Persistent Browser Sessions",
     "category": "app-dev",
-    "summary": "Implemented a Go-based keyed, persistent browser-session store for the rayobrowse CDP browser, deployed to k3s with Longhorn-backed PVC storage. Proved end-to-end session restoration \u2014 an authenticated login was reopened from a fresh browser using restored cookies and localStorage. Discovered and documented three real bugs (localStorage capture format mismatch, wrong cookie CDP commands, browser reaping mid-session) and stored platform credentials in the KDBX vault."
+    "summary": "Implemented a Go-based keyed, persistent browser-session store for the rayobrowse CDP browser, deployed to k3s with Longhorn-backed PVC storage. Proved end-to-end session restoration — an authenticated login was reopened from a fresh browser using restored cookies and localStorage. Discovered and documented three real bugs (localStorage capture format mismatch, wrong cookie CDP commands, browser reaping mid-session) and stored platform credentials in the KDBX vault."
   },
   {
     "date": "2026-10-19",
     "title": "Discord Attachment Resolver Deploy & Hermes Source Migration to Gitea",
     "category": "devops",
-    "summary": "Shipped the attachment resolver service \u2014 a Go-based Discord attachment URL resolver with HMAC-signed links, deployed via Gitea Actions CI to k3s with release artifacts and a smoke-tested binary. Migrated the Hermes Agent source tree from GitHub to a self-hosted Gitea instance with host-scoped credential helper and a fork-sync update path. Completed an independent security review of the SWA dashboard Functions API confirming current responses are clean."
-  },
-  {
-    "date": "2026-10-18",
-    "title": "STL Web Previewer Deploy & Hermes Profiles k3s Migration",
-    "category": "devops",
-    "summary": "Built and deployed an interactive STL web previewer service (Flask + Three.js) through the full Gitea-to-CI-to-k3s pipeline, accepting STL uploads and serving viewable links. Migrated the hermes-profiles management app from a host systemd service to a k3s pod with Traefik ingress, hostPath volumes, and network policy. Also resolved Gitea Actions CI failures including missing registry push token scopes and fixed camera-service IngressRoute path routing conflicts."
+    "summary": "Shipped the attachment resolver service — a Go-based Discord attachment URL resolver with HMAC-signed links, deployed via Gitea Actions CI to k3s with release artifacts and a smoke-tested binary. Migrated the Hermes Agent source tree from GitHub to a self-hosted Gitea instance with host-scoped credential helper and a fork-sync update path. Completed an independent security review of the SWA dashboard Functions API confirming current responses are clean."
   }
 ]
