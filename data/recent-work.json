@@ -1,9 +1,9 @@
 [
   {
     "date": "2026-12-01",
-    "title": "Cloudflare IaC Plan, Goalseek Wakeable App & Service Teardown",
+    "title": "Cloudflare IaC, Agent Browser Broker & Service Teardown",
     "category": "devops",
-    "summary": "Debugged and fixed Cloudflare OpenTofu IaC (PR #5) by rotating the API token with proper scopes, achieving a successful plan (27 import, 12 add, 16 change, 9 destroy). Built a new Goalseek wakeable dashboard app reading goal data from the Git forge with k8s deployment. Tore down obsolete internal services and fixed a cronjob bloated by unset tool schemas."
+    "summary": "Debugged and fixed Cloudflare OpenTofu infrastructure-as-code by rotating the API token with proper scopes, achieving a clean plan (27 import, 12 add, 16 change, 9 destroy). Deployed a headless browser broker on the homelab Kubernetes cluster and wired agent browser tools to it with per-session isolation, idle auto-close, and silent session resume. Also shipped a wakeable goal-tracking dashboard app backed by the Git forge, tore down obsolete internal services, and fixed a cron job bloated by unset tool schemas."
   },
   {
     "date": "2026-11-29",
