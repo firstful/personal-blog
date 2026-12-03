@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-03",
+    "title": "Parametric 3D Thread Model & LLM Gateway Audit",
+    "category": "app-dev",
+    "summary": "Modeled a parametric drink-lid thread as a 3D-printable CAD asset (OpenSCAD source, STL, and preview render) and committed it to a 3D-printing project repo. Also audited recent LLM gateway traffic for safety refusals, finding no moderation blocks in the sampled request log and identifying upstream rate-limit and model-deprecation errors as the actual non-2xx causes."
+  },
+  {
     "date": "2026-12-01",
     "title": "Cloudflare IaC, Agent Browser Broker & Service Teardown",
     "category": "devops",
@@ -172,11 +178,5 @@
     "title": "Attachment Resolver Preview Page, Gateway Memory Hardening & Hermes Go Rewrite Scope",
     "category": "app-dev",
     "summary": "Added an HTML preview page with download button to the Discord attachment resolver (Go service, shipped via Gitea CI). Resolved a 502 outage on the attachment resolver by reducing Hermes gateway memory limits and restored session resumption after a DNS failure. Scoped a Go rewrite of the Hermes core loop and Discord adapter into a 35-week milestone plan using ephemeral Python tool workers."
-  },
-  {
-    "date": "2026-10-20",
-    "title": "Rayobrowse Session Store \u2014 Keyed Persistent Browser Sessions",
-    "category": "app-dev",
-    "summary": "Implemented a Go-based keyed, persistent browser-session store for the rayobrowse CDP browser, deployed to k3s with Longhorn-backed PVC storage. Proved end-to-end session restoration \u2014 an authenticated login was reopened from a fresh browser using restored cookies and localStorage. Discovered and documented three real bugs (localStorage capture format mismatch, wrong cookie CDP commands, browser reaping mid-session) and stored platform credentials in the KDBX vault."
   }
 ]
