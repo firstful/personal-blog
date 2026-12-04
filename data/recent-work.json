@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-04",
+    "title": "Hermes Durable Task Queue & NATS Messaging Migration",
+    "category": "infra",
+    "summary": "Built a durable async task queue with SQLite-backed storage, worker drainer, retry policy, and HTTP API. Migrated email processing from HTTP webhooks to NATS messaging and deployed NATS JetStream with a queue receiver on the cluster. Also migrated the Gitea Actions runner to k3s with a DinD sidecar, set up a virtual printer appliance for Obsidian vault ingestion, and recovered sessions after a router outage."
+  },
+  {
     "date": "2026-12-03",
     "title": "Parametric 3D Thread Model & LLM Gateway Audit",
     "category": "app-dev",
@@ -172,11 +178,5 @@
     "title": "3D Print Tooling: Interactive G-code Previewer & 3MF Library, Hermes Go Rewrite Milestone",
     "category": "app-dev",
     "summary": "Shipped an interactive 3D G-code previewer that animates toolpaths layer-by-layer during playback with tool-change indicators, orbit controls, build-plate rendering, and merged solid layer meshes for mobile-friendly performance. Launched a color-rendered 3MF file library, and fixed a browser GPU crash by serializing WebGL thumbnail rendering with immediate context disposal; also revived a stalled CI runner and worked around a shared pipeline docker-socket mount bug to unblock builds. Landed the first working milestone of a Go rewrite of the Hermes agent core (chat loop + Discord adapter) with all checks green."
-  },
-  {
-    "date": "2026-10-23",
-    "title": "Attachment Resolver Preview Page, Gateway Memory Hardening & Hermes Go Rewrite Scope",
-    "category": "app-dev",
-    "summary": "Added an HTML preview page with download button to the Discord attachment resolver (Go service, shipped via Gitea CI). Resolved a 502 outage on the attachment resolver by reducing Hermes gateway memory limits and restored session resumption after a DNS failure. Scoped a Go rewrite of the Hermes core loop and Discord adapter into a 35-week milestone plan using ephemeral Python tool workers."
   }
 ]
