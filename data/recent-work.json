@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-05",
+    "title": "Cloudflare Access WebSocket Bypass & GitOps Service Retirement",
+    "category": "devops",
+    "summary": "Added a path-scoped Cloudflare Access bypass for the Hivemind websocket endpoint so browser upgrades are not redirected to Google login, while keeping the UI behind the existing wildcard app. Retired the rayobrowse app and its dependent gateway/mirror surfaces from the GitOps source of truth, removing all active references and validating kustomize builds. Diagnosed a CI image build failure as a missing Docker CLI in the node-based runner container rather than a container-runtime sidecar issue."
+  },
+  {
     "date": "2026-12-04",
     "title": "Hermes Durable Task Queue & NATS Messaging Migration",
     "category": "infra",
@@ -172,11 +178,5 @@
     "title": "Secrets Drop Box, Wake-on-Connect Gatekeeper & Agent Tool Intent",
     "category": "infra",
     "summary": "Deployed a new Secrets Drop Box service for out-of-band credential ingestion over Cloudflare Access, backed by native Kubernetes Secrets with a CLI sanitize tool that redacts known secret values from text. Rolled out a label-driven transient gatekeeper that scales 23 services to zero on idle and auto-wakes them on first request, with multi-host/per-port routing and network policies. Added a synthetic _intent parameter to every agent tool call, intercepted and stripped before MCP forwarding, and rendered alongside tool calls in Discord."
-  },
-  {
-    "date": "2026-10-24",
-    "title": "3D Print Tooling: Interactive G-code Previewer & 3MF Library, Hermes Go Rewrite Milestone",
-    "category": "app-dev",
-    "summary": "Shipped an interactive 3D G-code previewer that animates toolpaths layer-by-layer during playback with tool-change indicators, orbit controls, build-plate rendering, and merged solid layer meshes for mobile-friendly performance. Launched a color-rendered 3MF file library, and fixed a browser GPU crash by serializing WebGL thumbnail rendering with immediate context disposal; also revived a stalled CI runner and worked around a shared pipeline docker-socket mount bug to unblock builds. Landed the first working milestone of a Go rewrite of the Hermes agent core (chat loop + Discord adapter) with all checks green."
   }
 ]
