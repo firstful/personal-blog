@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-06",
+    "title": "Docs Coverage Audit, Network Drift Detection & Skill Refactoring",
+    "category": "devops",
+    "summary": "Discovered an undocumented deployed service (hivemind) during the nightly docs coverage audit and added full operational documentation to the homelab docs repository. Network inventory scan identified a broken backup service (missing duplicity binary) and undeclared ad-hoc deployment drift. Condensed three oversized skill definitions by extracting reference catalogs into linked files, reducing total skill size significantly."
+  },
+  {
     "date": "2026-12-05",
     "title": "Cloudflare Access WebSocket Bypass & GitOps Service Retirement",
     "category": "devops",
@@ -172,11 +178,5 @@
     "title": "LLM Gateway Model Ranking Page Update",
     "category": "app-dev",
     "summary": "Updated the internal LLM gateway root page to serve current model rankings for each meta-model (auto, free). Rankings now expose composite scores and are ordered by tier, observed evidence, score, then name. Page refreshes every 3 seconds."
-  },
-  {
-    "date": "2026-10-26",
-    "title": "Secrets Drop Box, Wake-on-Connect Gatekeeper & Agent Tool Intent",
-    "category": "infra",
-    "summary": "Deployed a new Secrets Drop Box service for out-of-band credential ingestion over Cloudflare Access, backed by native Kubernetes Secrets with a CLI sanitize tool that redacts known secret values from text. Rolled out a label-driven transient gatekeeper that scales 23 services to zero on idle and auto-wakes them on first request, with multi-host/per-port routing and network policies. Added a synthetic _intent parameter to every agent tool call, intercepted and stripped before MCP forwarding, and rendered alongside tool calls in Discord."
   }
 ]
