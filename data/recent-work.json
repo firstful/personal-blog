@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-07",
+    "title": "Public-Archive Research Skills & Agent Tooling Maintenance",
+    "category": "devops",
+    "summary": "Built a small CLI and a set of agent skills for querying public digital archives (historical newspaper collections, a public-library metadata API, and a web archive), then consolidated them into a single historical-research workflow. Diagnosed agent tool-discovery gaps and hardened a local embedding/reranking retrieval service by moving its data off a degraded storage volume and tightening health checks. Also decomposed several oversized agent skill definitions into smaller referenced files and published a centralized catalog of operator CLI tools in the internal docs repository."
+  },
+  {
     "date": "2026-12-06",
     "title": "Docs Coverage Audit, Network Drift Detection & Skill Refactoring",
     "category": "devops",
@@ -37,7 +43,7 @@
   },
   {
     "date": "2026-11-28",
-    "title": "Hivemind RTS/MOBA Game \u2014 Sim, Server & Replay Renderer",
+    "title": "Hivemind RTS/MOBA Game — Sim, Server & Replay Renderer",
     "category": "app-dev",
     "summary": "Built out the Hivemind 2.5D isometric RTS/MOBA game project: implemented a Godot C# headless sim with worker neural network and champion AI, a stdlib-only WebSocket game server with streaming and E2E tests, and an MP4 replay renderer with realtime tick cadence, interpretable HUD, event feed, phase banner, and a 2-3 minute summary video mode. Published multiple commits to the Gitea repo including game design docs covering factions, races, match lifecycle, and regicide win conditions. Also completed a full teardown of the slow-inference service, removing its Gitea repo, local tree, cron jobs, and all stale cross-references."
   },
@@ -163,7 +169,7 @@
   },
   {
     "date": "2026-11-04",
-    "title": "OOB Session Summary Pipeline \u2014 LLM-Driven Summaries",
+    "title": "OOB Session Summary Pipeline — LLM-Driven Summaries",
     "category": "infra",
     "summary": "Rewrote the out-of-band session summary script to gather non-cron, non-channel sessions with per-session digests instead of posting a mechanical dump. Converted the cron job from script-only to an LLM agent that produces real 1-2 sentence summaries and posts them to the forum. Verified end-to-end covering 47 sessions; docs and forum overrides committed and pushed."
   },
@@ -172,11 +178,5 @@
     "title": "OOB Session Automation & Hermes Patch Durability",
     "category": "infra",
     "summary": "Built an automated out-of-band session summary pipeline that posts hourly summaries to a Discord forum. Made a local Hermes agent code fix durable across upgrades via an idempotent patch script, git hooks, and a cron safety net; also fixed an approvals configuration gap blocking critical commands."
-  },
-  {
-    "date": "2026-11-01",
-    "title": "LLM Gateway Model Ranking Page Update",
-    "category": "app-dev",
-    "summary": "Updated the internal LLM gateway root page to serve current model rankings for each meta-model (auto, free). Rankings now expose composite scores and are ordered by tier, observed evidence, score, then name. Page refreshes every 3 seconds."
   }
 ]
