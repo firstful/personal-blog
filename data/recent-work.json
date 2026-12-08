@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-08",
+    "title": "Android Sandbox Runtime Fixes & Cluster Crashloop Recovery",
+    "category": "app-dev",
+    "summary": "Debugged and fixed a mobile sandbox app's Linux userspace runtime on modern Android, resolving multiple process-execution blockers (W^X policy, seccomp traps, environment leakage, and mount/bind failures) so package installation, persistent storage, and an on-device Python web app serving traffic all worked end to end. Also remediated two crashlooping cluster workloads via an automated health watchdog: corrected a misconfigured VPN sidecar health probe on a downloader stack and restarted a dead serial bridge for a Zigbee radio coordinator, restoring both to healthy."
+  },
+  {
     "date": "2026-12-07",
     "title": "Public-Archive Research Skills & Agent Tooling Maintenance",
     "category": "devops",
@@ -172,11 +178,5 @@
     "title": "OOB Session Summary Pipeline — LLM-Driven Summaries",
     "category": "infra",
     "summary": "Rewrote the out-of-band session summary script to gather non-cron, non-channel sessions with per-session digests instead of posting a mechanical dump. Converted the cron job from script-only to an LLM agent that produces real 1-2 sentence summaries and posts them to the forum. Verified end-to-end covering 47 sessions; docs and forum overrides committed and pushed."
-  },
-  {
-    "date": "2026-11-03",
-    "title": "OOB Session Automation & Hermes Patch Durability",
-    "category": "infra",
-    "summary": "Built an automated out-of-band session summary pipeline that posts hourly summaries to a Discord forum. Made a local Hermes agent code fix durable across upgrades via an idempotent patch script, git hooks, and a cron safety net; also fixed an approvals configuration gap blocking critical commands."
   }
 ]
