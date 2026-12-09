@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-09",
+    "title": "Pocket Android Build & Security Hardening, Docs and Skill Maintenance",
+    "category": "app-dev",
+    "summary": "Fixed the Pocket Android app's CI build for its bundled Linux environment, making the packaging script handle usr-merge layouts and missing shell symlinks, and gated its exported debug receiver behind a system permission before rebuilding and publishing the hardened release through CI. The nightly docs audit updated a downloader service's version and always-on deployment record in the internal docs repository and refreshed the documentation index, while the agent skill decomposer split three oversized skill definitions into linked reference files. A nightly adversarial security review found no high-severity issues but flagged stale unknown Zigbee pairings and control-plane disk pressure for follow-up."
+  },
+  {
     "date": "2026-12-08",
     "title": "Android Sandbox Runtime Fixes & Cluster Crashloop Recovery",
     "category": "app-dev",
@@ -49,7 +55,7 @@
   },
   {
     "date": "2026-11-28",
-    "title": "Hivemind RTS/MOBA Game — Sim, Server & Replay Renderer",
+    "title": "Hivemind RTS/MOBA Game \u2014 Sim, Server & Replay Renderer",
     "category": "app-dev",
     "summary": "Built out the Hivemind 2.5D isometric RTS/MOBA game project: implemented a Godot C# headless sim with worker neural network and champion AI, a stdlib-only WebSocket game server with streaming and E2E tests, and an MP4 replay renderer with realtime tick cadence, interpretable HUD, event feed, phase banner, and a 2-3 minute summary video mode. Published multiple commits to the Gitea repo including game design docs covering factions, races, match lifecycle, and regicide win conditions. Also completed a full teardown of the slow-inference service, removing its Gitea repo, local tree, cron jobs, and all stale cross-references."
   },
@@ -172,11 +178,5 @@
     "title": "K3s Cluster Memory Pressure Investigation",
     "category": "infra",
     "summary": "Investigated memory pressure across the k3s cluster, collecting concrete metrics (PSI, free, kubectl top, zram/zswap state, OOM and eviction history) on the control-plane and worker nodes. Found the control-plane node actively thrashing under earlyoom kills, a worker node near full Kubernetes memory allocation, and mixed swap/compression setups across nodes (zram on one, zswap on another, none elsewhere). Delivered a per-node pressure and top-consumer breakdown to guide follow-up tuning."
-  },
-  {
-    "date": "2026-11-04",
-    "title": "OOB Session Summary Pipeline — LLM-Driven Summaries",
-    "category": "infra",
-    "summary": "Rewrote the out-of-band session summary script to gather non-cron, non-channel sessions with per-session digests instead of posting a mechanical dump. Converted the cron job from script-only to an LLM agent that produces real 1-2 sentence summaries and posts them to the forum. Verified end-to-end covering 47 sessions; docs and forum overrides committed and pushed."
   }
 ]
