@@ -1,11 +1,5 @@
 [
   {
-    "date": "2026-12-10",
-    "title": "Agent Skill Decomposition & Documentation Refresh",
-    "category": "devops",
-    "summary": "Decomposed three oversized agent skill definitions into smaller linked reference files (covering an Android app runtime, media acquisition, and render tooling workflows) and normalized their metadata with validation passing. A nightly documentation coverage audit refreshed the internal docs for a mobile app's bundled runtime environment and updated the docs index."
-  },
-  {
     "date": "2026-12-09",
     "title": "Pocket Android Build & Security Hardening, Docs and Skill Maintenance",
     "category": "app-dev",
@@ -61,7 +55,7 @@
   },
   {
     "date": "2026-11-28",
-    "title": "Hivemind RTS/MOBA Game — Sim, Server & Replay Renderer",
+    "title": "Hivemind RTS/MOBA Game \u2014 Sim, Server & Replay Renderer",
     "category": "app-dev",
     "summary": "Built out the Hivemind 2.5D isometric RTS/MOBA game project: implemented a Godot C# headless sim with worker neural network and champion AI, a stdlib-only WebSocket game server with streaming and E2E tests, and an MP4 replay renderer with realtime tick cadence, interpretable HUD, event feed, phase banner, and a 2-3 minute summary video mode. Published multiple commits to the Gitea repo including game design docs covering factions, races, match lifecycle, and regicide win conditions. Also completed a full teardown of the slow-inference service, removing its Gitea repo, local tree, cron jobs, and all stale cross-references."
   },
