@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-11",
+    "title": "LLM Gateway Tool-Call Reliability Fix",
+    "category": "mlops",
+    "summary": "Diagnosed intermittent agent failures where an upstream model returned a text-only plan instead of invoking available tools, causing turns to stop without executing actions. Traced the issue to a misbehaving upstream model leg rather than the cloud provider initially suspected, then patched the self-hosted LLM gateway to filter non-chat models from its model list, demote the offending leg, and detect tool-omission responses so they count against reliability. The fix passed CI and was rolled out to the homelab cluster."
+  },
+  {
     "date": "2026-12-09",
     "title": "Pocket Android Build & Security Hardening, Docs and Skill Maintenance",
     "category": "app-dev",
@@ -55,7 +61,7 @@
   },
   {
     "date": "2026-11-28",
-    "title": "Hivemind RTS/MOBA Game \u2014 Sim, Server & Replay Renderer",
+    "title": "Hivemind RTS/MOBA Game — Sim, Server & Replay Renderer",
     "category": "app-dev",
     "summary": "Built out the Hivemind 2.5D isometric RTS/MOBA game project: implemented a Godot C# headless sim with worker neural network and champion AI, a stdlib-only WebSocket game server with streaming and E2E tests, and an MP4 replay renderer with realtime tick cadence, interpretable HUD, event feed, phase banner, and a 2-3 minute summary video mode. Published multiple commits to the Gitea repo including game design docs covering factions, races, match lifecycle, and regicide win conditions. Also completed a full teardown of the slow-inference service, removing its Gitea repo, local tree, cron jobs, and all stale cross-references."
   },
