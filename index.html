@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Reed Sutliff — Full-Stack Engineer & DevOps Practitioner</title>
-  <meta name="description" content="Reed Sutliff's homelab dashboard — self-hosted infrastructure, agent-driven development, and real-time cluster monitoring.">
+  <meta name="description" content="Reed Sutliff's homelab dashboard — self-hosted infrastructure, agent-driven development.">
   <link rel="stylesheet" href="/assets/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
 </head>
@@ -18,7 +18,7 @@
       <p class="hero-tagline">
         I&#8217;m always building something&#8230;
         I build and operate self-hosted infrastructure powered by AI agents.
-        My homelab runs a multi-node Kubernetes cluster where autonomous agents
+        My homelab runs multi-node Kubernetes where autonomous agents
         write code, manage deployments, and monitor services.
       </p>
       <div class="hero-links">
@@ -71,7 +71,7 @@
         <span class="section-subtitle">Homelab Architecture</span>
       </div>
 
-      <div class="arch-diagram" role="img" aria-label="Diagram of a generic homelab architecture: the internet connects through Cloudflare and a tunnel to Traefik, then to a k3s cluster with a control plane and worker nodes running services. OpenTofu declares the infrastructure, the Hermes agent runtime operates the cluster and services, and email integration connects alongside.">
+      <div class="arch-diagram" role="img" aria-label="Diagram of a generic homelab architecture: the internet connects through Cloudflare and a tunnel to Traefik, then to k3s with a control plane and worker nodes running services. OpenTofu declares the infrastructure, the Hermes agent runtime operates k3s and services, and email integration connects alongside.">
         <div class="arch-row" aria-hidden="true">
           <div class="arch-box">
             <strong>Internet</strong>
@@ -85,7 +85,7 @@
           <span class="arch-arrow">&rarr;</span>
           <div class="arch-box">
             <strong>Tunnel</strong>
-            <span class="arch-sub">Edge to cluster</span>
+            <span class="arch-sub">Edge to k3s</span>
           </div>
           <span class="arch-arrow">&rarr;</span>
           <div class="arch-box">
@@ -93,9 +93,9 @@
             <span class="arch-sub">Ingress routing</span>
           </div>
           <span class="arch-arrow">&rarr;</span>
-          <div class="arch-box arch-cluster">
-            <strong>k3s cluster</strong>
-            <div class="arch-cluster-nodes">
+          <div class="arch-box arch-group">
+            <strong>k3s</strong>
+            <div class="arch-group-nodes">
               <div class="arch-box arch-node">
                 <strong>Control plane</strong>
               </div>
@@ -134,17 +134,17 @@
       <ul class="sr-only">
         <li>Internet connects to Cloudflare (edge and DNS).</li>
         <li>Cloudflare connects through a tunnel to Traefik ingress routing.</li>
-        <li>Traefik routes to the k3s cluster, which has a control plane and worker nodes.</li>
+        <li>Traefik routes to k3s, which has a control plane and worker nodes.</li>
         <li>Worker nodes run the services.</li>
         <li>OpenTofu declares the infrastructure.</li>
-        <li>The Hermes agent runtime operates the cluster and services.</li>
+        <li>The Hermes agent runtime operates k3s and services.</li>
         <li>Email integration connects to the Hermes agent runtime and services.</li>
       </ul>
 
       <p class="arch-caption">
         Requests flow from the internet through Cloudflare and the tunnel, into Traefik,
-        then on to the services running on the k3s cluster. OpenTofu declares the
-        infrastructure, the Hermes agent runtime operates the cluster, and email
+        then on to the services running on k3s. OpenTofu declares the
+        infrastructure, the Hermes agent runtime operates k3s, and email
         integration sits alongside.
       </p>
     </div>
@@ -190,7 +190,7 @@
           <p class="project-repo"><a href="https://gitea.ffilt.us/reeds/bambu-cam" target="_blank" rel="noopener">reeds/bambu-cam</a></p>
           <p>
             Headless control plane for the P1S: MQTT status streaming over TLS, FTPS file
-            delivery, and a read-only camera UI on the k3s cluster.
+            delivery, and a read-only camera UI on k3s.
           </p>
           <ul class="project-bullets">
             <li>MQTT <code>pushall</code> status polling — nozzle/bed temps, print progress, AMS tray state.</li>
@@ -203,37 +203,6 @@
           </div>
         </article>
 
-      </div>
-    </div>
-  </section>
-
-  <!-- Cluster Status -->
-  <section class="section" id="cluster-status">
-    <div class="container">
-      <div class="section-header">
-        <h2>Cluster Status</h2>
-        <div class="section-controls">
-          <span id="cluster-last-updated" class="timestamp"></span>
-          <button id="refresh-cluster" class="btn btn-sm btn-outline" title="Refresh cluster data">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-            Refresh
-          </button>
-        </div>
-      </div>
-
-      <!-- Cluster Overview Cards -->
-      <div id="cluster-overview" class="overview-grid">
-        <div class="loading-skeleton">
-          <div class="skeleton-card"></div>
-          <div class="skeleton-card"></div>
-        </div>
-      </div>
-
-      <!-- Services Table -->
-      <div id="cluster-services" class="services-container">
-        <div class="loading-skeleton">
-          <div class="skeleton-card skeleton-wide"></div>
-        </div>
       </div>
     </div>
   </section>
@@ -260,17 +229,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- Cluster Detail Modal -->
-  <div id="cluster-modal" class="modal-overlay" hidden>
-    <div class="modal">
-      <div class="modal-header">
-        <h3 id="modal-title">Node Details</h3>
-        <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
-      </div>
-      <div class="modal-body" id="modal-body"></div>
-    </div>
-  </div>
 
   <script src="/assets/app.js"></script>
 </body>
