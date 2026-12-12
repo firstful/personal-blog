@@ -838,6 +838,142 @@ h1, h2, h3, h4 {
 .deploy-ready.partial { color: var(--status-warning); }
 .deploy-ready.failing { color: var(--status-not-ready); }
 
+/* ===== Architecture Diagram ===== */
+.arch-diagram {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.arch-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.arch-row .arch-box {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.arch-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.arch-box strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.arch-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.arch-arrow {
+  display: flex;
+  align-items: center;
+  color: var(--accent);
+  font-size: 16px;
+  flex: 0 0 auto;
+}
+
+.arch-cluster {
+  flex: 1.6 1 0;
+  gap: 10px;
+}
+
+.arch-cluster-nodes {
+  display: flex;
+  gap: 8px;
+}
+
+.arch-node {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 10px 6px;
+}
+
+.arch-link-row {
+  display: flex;
+  justify-content: center;
+}
+
+.arch-link {
+  color: var(--text-muted);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.arch-row-secondary {
+  justify-content: center;
+}
+
+.arch-row-secondary .arch-box {
+  flex: 0 1 280px;
+}
+
+.arch-caption {
+  margin-top: 16px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 760px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 768px) {
+  .arch-diagram {
+    padding: 20px 16px;
+  }
+
+  .arch-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .arch-arrow {
+    justify-content: center;
+    transform: rotate(90deg);
+    padding: 2px 0;
+  }
+
+  .arch-row-secondary .arch-box {
+    flex: 1 1 auto;
+  }
+
+  .arch-cluster-nodes {
+    flex-direction: column;
+  }
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 768px) {
   .hero {

@@ -44,6 +44,93 @@
     </div>
   </section>
 
+  <!-- Architecture -->
+  <section class="section" id="architecture">
+    <div class="container">
+      <div class="section-header">
+        <h2>Homelab Architecture</h2>
+        <span class="section-subtitle">How the pieces fit together</span>
+      </div>
+
+      <div class="arch-diagram" role="img" aria-label="Diagram of a generic homelab architecture: the internet connects through Cloudflare and a tunnel to Traefik, then to a k3s cluster with a control plane and worker nodes running services. OpenTofu declares the infrastructure, the Hermes agent runtime operates the cluster and services, and email integration connects alongside.">
+        <div class="arch-row" aria-hidden="true">
+          <div class="arch-box">
+            <strong>Internet</strong>
+            <span class="arch-sub">Requests</span>
+          </div>
+          <span class="arch-arrow">&rarr;</span>
+          <div class="arch-box">
+            <strong>Cloudflare</strong>
+            <span class="arch-sub">Edge &amp; DNS</span>
+          </div>
+          <span class="arch-arrow">&rarr;</span>
+          <div class="arch-box">
+            <strong>Tunnel</strong>
+            <span class="arch-sub">Edge to cluster</span>
+          </div>
+          <span class="arch-arrow">&rarr;</span>
+          <div class="arch-box">
+            <strong>Traefik</strong>
+            <span class="arch-sub">Ingress routing</span>
+          </div>
+          <span class="arch-arrow">&rarr;</span>
+          <div class="arch-box arch-cluster">
+            <strong>k3s cluster</strong>
+            <div class="arch-cluster-nodes">
+              <div class="arch-box arch-node">
+                <strong>Control plane</strong>
+              </div>
+              <div class="arch-box arch-node">
+                <strong>Worker nodes</strong>
+              </div>
+            </div>
+          </div>
+          <span class="arch-arrow">&rarr;</span>
+          <div class="arch-box">
+            <strong>Services</strong>
+            <span class="arch-sub">Applications</span>
+          </div>
+        </div>
+
+        <div class="arch-link-row" aria-hidden="true">
+          <span class="arch-link">&#8597;</span>
+        </div>
+
+        <div class="arch-row arch-row-secondary" aria-hidden="true">
+          <div class="arch-box">
+            <strong>OpenTofu</strong>
+            <span class="arch-sub">Declarative infrastructure</span>
+          </div>
+          <div class="arch-box">
+            <strong>Hermes agent runtime</strong>
+            <span class="arch-sub">Operates &amp; automates</span>
+          </div>
+          <div class="arch-box">
+            <strong>Email integration</strong>
+            <span class="arch-sub">Mail workflows</span>
+          </div>
+        </div>
+      </div>
+
+      <ul class="sr-only">
+        <li>Internet connects to Cloudflare (edge and DNS).</li>
+        <li>Cloudflare connects through a tunnel to Traefik ingress routing.</li>
+        <li>Traefik routes to the k3s cluster, which has a control plane and worker nodes.</li>
+        <li>Worker nodes run the services.</li>
+        <li>OpenTofu declares the infrastructure.</li>
+        <li>The Hermes agent runtime operates the cluster and services.</li>
+        <li>Email integration connects to the Hermes agent runtime and services.</li>
+      </ul>
+
+      <p class="arch-caption">
+        Requests flow from the internet through Cloudflare and the tunnel, into Traefik,
+        then on to the services running on the k3s cluster. OpenTofu declares the
+        infrastructure, the Hermes agent runtime operates the cluster, and email
+        integration sits alongside.
+      </p>
+    </div>
+  </section>
+
   <!-- Projects -->
   <section class="section section-dark" id="projects">
     <div class="container">
