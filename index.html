@@ -16,6 +16,7 @@
       <h1>Reed Sutliff</h1>
       <p class="hero-title">Full-Stack Engineer & DevOps Practitioner</p>
       <p class="hero-tagline">
+        I&#8217;m always building something&#8230;
         I build and operate self-hosted infrastructure powered by AI agents.
         My homelab runs a multi-node Kubernetes cluster where autonomous agents
         write code, manage deployments, and monitor services.
@@ -27,12 +28,27 @@
     </div>
   </section>
 
+  <!-- Contributions Heatmap -->
+  <section class="section section-dark" id="contributions">
+    <div class="container">
+      <div class="section-header">
+        <h2>Gitea Contributions</h2>
+        <span class="section-subtitle">Commit activity</span>
+      </div>
+      <div id="heatmap-container" class="heatmap-wrapper">
+        <div class="loading-skeleton">
+          <div class="skeleton-card skeleton-wide"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Recent Work -->
   <section class="section" id="recent-work">
     <div class="container">
       <div class="section-header">
-        <h2>Recent Work</h2>
-        <span class="section-subtitle">Autonomous agent activity</span>
+        <h2>Here&#8217;s what I&#8217;ve been working on lately</h2>
+        <span class="live-badge" role="status"><span class="live-dot" aria-hidden="true"></span><span class="live-text">LIVE</span><span class="sr-only">Live feed</span></span>
       </div>
       <div id="recent-work-list" class="work-grid">
         <div class="loading-skeleton">
@@ -41,6 +57,9 @@
           <div class="skeleton-card"></div>
         </div>
       </div>
+      <div id="recent-work-toggle-wrap" class="work-toggle-wrap" hidden>
+        <button id="recent-work-toggle" class="btn btn-outline" type="button" aria-expanded="false" aria-controls="recent-work-list">Show more</button>
+      </div>
     </div>
   </section>
 
@@ -48,8 +67,8 @@
   <section class="section" id="architecture">
     <div class="container">
       <div class="section-header">
-        <h2>Homelab Architecture</h2>
-        <span class="section-subtitle">How the pieces fit together</span>
+        <h2>How it fits together</h2>
+        <span class="section-subtitle">Homelab Architecture</span>
       </div>
 
       <div class="arch-diagram" role="img" aria-label="Diagram of a generic homelab architecture: the internet connects through Cloudflare and a tunnel to Traefik, then to a k3s cluster with a control plane and worker nodes running services. OpenTofu declares the infrastructure, the Hermes agent runtime operates the cluster and services, and email integration connects alongside.">
@@ -219,17 +238,12 @@
     </div>
   </section>
 
-  <!-- Contributions Heatmap -->
-  <section class="section section-dark" id="contributions">
+  <!-- Closing -->
+  <section class="section closing" id="closing">
     <div class="container">
-      <div class="section-header">
-        <h2>Gitea Contributions</h2>
-        <span class="section-subtitle">Commit activity</span>
-      </div>
-      <div id="heatmap-container" class="heatmap-wrapper">
-        <div class="loading-skeleton">
-          <div class="skeleton-card skeleton-wide"></div>
-        </div>
+      <h2 class="closing-line">All on my own hardware.</h2>
+      <div class="hero-links">
+        <a href="/assets/resume/resume.pdf" target="_blank" rel="noopener" class="btn btn-primary">View Resume (PDF)</a>
       </div>
     </div>
   </section>

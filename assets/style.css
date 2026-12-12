@@ -455,10 +455,11 @@ h1, h2, h3, h4 {
 .latency-warn { color: var(--status-warning); }
 .latency-bad { color: var(--status-not-ready); }
 
-/* ===== Heatmap ===== */
+/* ===== Heatmap (compact) ===== */
 .heatmap-wrapper {
   overflow-x: auto;
   padding-bottom: 8px;
+  max-width: 680px;
 }
 
 .heatmap-scroll {
@@ -491,8 +492,8 @@ h1, h2, h3, h4 {
 }
 
 .heatmap-day {
-  width: 13px;
-  height: 13px;
+  width: 10px;
+  height: 10px;
   border-radius: 2px;
   background: var(--bg-surface);
   transition: outline var(--transition);
@@ -518,8 +519,8 @@ h1, h2, h3, h4 {
 }
 
 .heatmap-legend-box {
-  width: 13px;
-  height: 13px;
+  width: 10px;
+  height: 10px;
   border-radius: 2px;
 }
 
@@ -532,10 +533,10 @@ h1, h2, h3, h4 {
 }
 
 .heatmap-day-labels span {
-  height: 13px;
+  height: 10px;
   font-size: 10px;
   color: var(--text-muted);
-  line-height: 13px;
+  line-height: 10px;
   font-family: var(--font-mono);
 }
 
@@ -1028,4 +1029,68 @@ h1, h2, h3, h4 {
   .btn {
     justify-content: center;
   }
+}
+
+/* ===== Narrative: LIVE badge, recent-work expand, closing ===== */
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px;
+  border: 1px solid rgba(248, 81, 73, 0.45);
+  border-radius: 20px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #ff7b72;
+  background: rgba(248, 81, 73, 0.08);
+}
+
+.live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #f85149;
+  flex: 0 0 auto;
+  animation: live-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(248, 81, 73, 0.5); }
+  50% { opacity: 0.55; box-shadow: 0 0 0 4px rgba(248, 81, 73, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot {
+    animation: none;
+  }
+}
+
+.work-card.work-extra {
+  display: none;
+}
+
+#recent-work-list.expanded .work-card.work-extra {
+  display: block;
+}
+
+.work-toggle-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.work-toggle-wrap[hidden] {
+  display: none;
+}
+
+.closing {
+  text-align: center;
+  padding-bottom: 72px;
+}
+
+.closing-line {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  margin-bottom: 24px;
 }
