@@ -132,7 +132,7 @@
   async function loadHeatmap() {
     const container = document.getElementById('heatmap-container');
     try {
-      const rawData = await fetchJSON('/api/heatmap', 'heatmap-cache', HEATMAP_CACHE_TTL);
+      const rawData = await fetchJSON('/api/heatmap', 'heatmap-cache-v2', HEATMAP_CACHE_TTL);
 
       // API returns either an array of {date, count} or the pre-aggregated form
       const entries = Array.isArray(rawData) ? rawData : [];
