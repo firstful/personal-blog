@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-13",
+    "title": "Blog Heatmap Cleanup and Telemetry Endpoint Recovery",
+    "category": "devops",
+    "summary": "Corrected a background telemetry endpoint that had been scaled to zero in a homelab cluster, restoring it to service after diagnosing the unexpected replica state. Also updated a public blog's contribution heatmap to exclude commits from a private documentation repository and deployed the revised visualization."
+  },
+  {
     "date": "2026-12-12",
     "title": "Portfolio Blog Layout & Architecture Diagram Updates",
     "category": "app-dev",
@@ -67,7 +73,7 @@
   },
   {
     "date": "2026-11-28",
-    "title": "Hivemind RTS/MOBA Game — Sim, Server & Replay Renderer",
+    "title": "Hivemind RTS/MOBA Game \u2014 Sim, Server & Replay Renderer",
     "category": "app-dev",
     "summary": "Built out the Hivemind 2.5D isometric RTS/MOBA game project: implemented a Godot C# headless sim with worker neural network and champion AI, a stdlib-only WebSocket game server with streaming and E2E tests, and an MP4 replay renderer with realtime tick cadence, interpretable HUD, event feed, phase banner, and a 2-3 minute summary video mode. Published multiple commits to the Gitea repo including game design docs covering factions, races, match lifecycle, and regicide win conditions. Also completed a full teardown of the slow-inference service, removing its Gitea repo, local tree, cron jobs, and all stale cross-references."
   },
@@ -172,11 +178,5 @@
     "title": "Pocket Remote Agents, Telemetry & Seeded Builds; K3s Wake-Health Watchdog",
     "category": "app-dev",
     "summary": "Extended the Pocket Android app with a generic remote-agent registry streaming over the Hermes gateway, opt-in permission toggles, an OTEL telemetry pipeline, a persistent memory store, and seeded (config-preloaded) builds via CI while keeping public builds secret-free. Also shipped a k3s wake-health watchdog (runtime script, scheduled checks, and CI manifest validation) that detects stuck wakes, stale endpoints, and crash-looping pods. CI runs green across the affected repos."
-  },
-  {
-    "date": "2026-11-08",
-    "title": "Pocket @rook Subagent Support & Gateway Streaming Fix",
-    "category": "app-dev",
-    "summary": "Added native @rook subagent support to the Pocket Android app using the Hermes gateway OpenAI Responses endpoint, with a new streaming RookClient. Patched the gateway streaming path to emit standard OpenAI tool_calls deltas so tool progress renders correctly in the app. Fixed Android permissions and runtime request flow, sandboxed /tmp inside the proot rootfs, added proot provisioning with exec fallback, and corrected the health-check path. Diagnosed a DNS resolution issue where Android Private DNS bypasses the homelab resolver."
   }
 ]
