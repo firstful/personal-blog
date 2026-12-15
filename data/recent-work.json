@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-14",
+    "title": "Search Outage Recovery and Declarative Network Config Hardening",
+    "category": "devops",
+    "summary": "Diagnosed and fixed a self-hosted semantic search outage caused by local embedding and reranking services that had stopped cleanly days earlier; restarted the stack, verified healthy search responses, and staged a RAM-gated watchdog to auto-recover those services safely on a memory-constrained host. Added declarative Wi-Fi network configuration and a CI reconciliation workflow to an infrastructure-as-code repository so config changes can be validated in pull requests and reconciled to the network controller on merge. A nightly security review also terminated an unauthenticated file server that had been exposed on the local network and confirmed an unexpected access-policy change was an intentional infrastructure-as-code update."
+  },
+  {
     "date": "2026-12-13",
     "title": "Blog Heatmap Cleanup and Telemetry Endpoint Recovery",
     "category": "devops",
@@ -73,7 +79,7 @@
   },
   {
     "date": "2026-11-28",
-    "title": "Hivemind RTS/MOBA Game \u2014 Sim, Server & Replay Renderer",
+    "title": "Hivemind RTS/MOBA Game — Sim, Server & Replay Renderer",
     "category": "app-dev",
     "summary": "Built out the Hivemind 2.5D isometric RTS/MOBA game project: implemented a Godot C# headless sim with worker neural network and champion AI, a stdlib-only WebSocket game server with streaming and E2E tests, and an MP4 replay renderer with realtime tick cadence, interpretable HUD, event feed, phase banner, and a 2-3 minute summary video mode. Published multiple commits to the Gitea repo including game design docs covering factions, races, match lifecycle, and regicide win conditions. Also completed a full teardown of the slow-inference service, removing its Gitea repo, local tree, cron jobs, and all stale cross-references."
   },
@@ -172,11 +178,5 @@
     "title": "Git-Backed Notes Vault & Static Publishing Pipeline",
     "category": "infra",
     "summary": "Migrated a personal notes vault from ad-hoc sync to a git-backed repository and implemented an automated static-site publishing pipeline. Added a containerized build that renders Markdown content into a static site, plus CI and cluster deployment manifests for on-demand, wakeable serving in the homelab cluster behind access controls."
-  },
-  {
-    "date": "2026-11-09",
-    "title": "Pocket Remote Agents, Telemetry & Seeded Builds; K3s Wake-Health Watchdog",
-    "category": "app-dev",
-    "summary": "Extended the Pocket Android app with a generic remote-agent registry streaming over the Hermes gateway, opt-in permission toggles, an OTEL telemetry pipeline, a persistent memory store, and seeded (config-preloaded) builds via CI while keeping public builds secret-free. Also shipped a k3s wake-health watchdog (runtime script, scheduled checks, and CI manifest validation) that detects stuck wakes, stale endpoints, and crash-looping pods. CI runs green across the affected repos."
   }
 ]
