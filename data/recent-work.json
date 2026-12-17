@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-17",
+    "title": "Router VPN Staging and Camera Recorder Network Bring-Up",
+    "category": "infra",
+    "summary": "Prepared a WireGuard VPN configuration on the home router, including peer setup, firewall rules, and a dynamic-DNS updater for the endpoint, then staged the changes for manual application after verifying the generated config and fixing a watcher script sorting bug. Separately, brought up a secondary router network segment to connect a network video recorder, identified the device, confirmed its web and streaming services were reachable from the LAN, and staged a local DNS mapping for it."
+  },
+  {
     "date": "2026-12-14",
     "title": "Search Outage Recovery and Declarative Network Config Hardening",
     "category": "devops",
@@ -79,7 +85,7 @@
   },
   {
     "date": "2026-11-28",
-    "title": "Hivemind RTS/MOBA Game — Sim, Server & Replay Renderer",
+    "title": "Hivemind RTS/MOBA Game \u2014 Sim, Server & Replay Renderer",
     "category": "app-dev",
     "summary": "Built out the Hivemind 2.5D isometric RTS/MOBA game project: implemented a Godot C# headless sim with worker neural network and champion AI, a stdlib-only WebSocket game server with streaming and E2E tests, and an MP4 replay renderer with realtime tick cadence, interpretable HUD, event feed, phase banner, and a 2-3 minute summary video mode. Published multiple commits to the Gitea repo including game design docs covering factions, races, match lifecycle, and regicide win conditions. Also completed a full teardown of the slow-inference service, removing its Gitea repo, local tree, cron jobs, and all stale cross-references."
   },
@@ -172,11 +178,5 @@
     "title": "Pocket App: LLM Gateway Vision Model and Context Metadata",
     "category": "app-dev",
     "summary": "Configured the LLM gateway to auto-select vision models for image inputs and pass context metadata through the agent pipeline."
-  },
-  {
-    "date": "2026-11-10",
-    "title": "Git-Backed Notes Vault & Static Publishing Pipeline",
-    "category": "infra",
-    "summary": "Migrated a personal notes vault from ad-hoc sync to a git-backed repository and implemented an automated static-site publishing pipeline. Added a containerized build that renders Markdown content into a static site, plus CI and cluster deployment manifests for on-demand, wakeable serving in the homelab cluster behind access controls."
   }
 ]
