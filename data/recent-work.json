@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-18",
+    "title": "Android Notification Fix and Git-Derived App Versioning",
+    "category": "app-dev",
+    "summary": "Fixed an Android app notification-trigger regression so background notifications were no longer processed as unintended agent triggers, then shipped the update through the CI build pipeline. Resolved a recurring app-store update-detection regression by moving app builds to a shared, git-derived versioning workflow and enforcing monotonic signed publishes, removing dependence on manual version bumps."
+  },
+  {
     "date": "2026-12-17",
     "title": "Router VPN Staging and Camera Recorder Network Bring-Up",
     "category": "infra",
@@ -172,11 +178,5 @@
     "title": "Pocket Android App: Web Search Backend Rewrite",
     "category": "app-dev",
     "summary": "Replaced the WebView-based web search in the Pocket Android app with an OkHttp DuckDuckGo HTML backend after discovering the WebView approach was unreliable. Updated infrastructure docs."
-  },
-  {
-    "date": "2026-11-11",
-    "title": "Pocket App: LLM Gateway Vision Model and Context Metadata",
-    "category": "app-dev",
-    "summary": "Configured the LLM gateway to auto-select vision models for image inputs and pass context metadata through the agent pipeline."
   }
 ]
