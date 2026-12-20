@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-20",
+    "title": "Autonomous Agent Persistence and Activity Dashboard",
+    "category": "devops",
+    "summary": "Added persistent identities for autonomous goal-seeking workers, giving each managed repository a stable randomized name and personality that carries across runs and is included in planning and execution prompts. Migrated a repeating project-management job into the same goal-seeking system so the work is tracked in one place. Built and deployed a small web dashboard that summarizes the last 24 hours of agent activity per repository with a narrative view and optional on-demand LLM summarization."
+  },
+  {
     "date": "2026-12-18",
     "title": "Android Notification Fix and Git-Derived App Versioning",
     "category": "app-dev",
@@ -91,7 +97,7 @@
   },
   {
     "date": "2026-11-28",
-    "title": "Hivemind RTS/MOBA Game \u2014 Sim, Server & Replay Renderer",
+    "title": "Hivemind RTS/MOBA Game — Sim, Server & Replay Renderer",
     "category": "app-dev",
     "summary": "Built out the Hivemind 2.5D isometric RTS/MOBA game project: implemented a Godot C# headless sim with worker neural network and champion AI, a stdlib-only WebSocket game server with streaming and E2E tests, and an MP4 replay renderer with realtime tick cadence, interpretable HUD, event feed, phase banner, and a 2-3 minute summary video mode. Published multiple commits to the Gitea repo including game design docs covering factions, races, match lifecycle, and regicide win conditions. Also completed a full teardown of the slow-inference service, removing its Gitea repo, local tree, cron jobs, and all stale cross-references."
   },
@@ -172,11 +178,5 @@
     "title": "Homelab MCP Email Send Tool & Cron/Obsidian Pipeline Fixes",
     "category": "infra",
     "summary": "Added an email_send tool to the homelab MCP service with SMTP delivery, recipient blacklist, threading support, HTML bodies, and an agent-origin identity check. Ported email triage into the Obsidian vault with skip-CI commits and a scheduled rebuild, and fixed the out-of-band session summary cron to use a since-last-successful-report cursor so it stops re-reporting the same sessions."
-  },
-  {
-    "date": "2026-11-12",
-    "title": "Pocket Android App: Web Search Backend Rewrite",
-    "category": "app-dev",
-    "summary": "Replaced the WebView-based web search in the Pocket Android app with an OkHttp DuckDuckGo HTML backend after discovering the WebView approach was unreliable. Updated infrastructure docs."
   }
 ]
