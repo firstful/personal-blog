@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-23",
+    "title": "Backup Regression Discovery & Nightly Security Review",
+    "category": "infra",
+    "summary": "Two nightly autonomous audits surfaced concrete infrastructure drift. A backup regression had gone unnoticed for over a week: the offsite backup job was failing every night because its backup utility was missing from the host, and the unit itself was hand-written, untracked in any repository, and carried an embedded application credential. The adversarial security review confirmed no high-severity exposures but flagged a worker node's image filesystem at 91% with recurring disk-pressure events, a degraded replicated storage volume with a failed replica rebuild, an internal web app's websocket endpoint reachable without an access policy, and two undocumented LAN listeners; both audits were read-only and the findings were staged for remediation."
+  },
+  {
     "date": "2026-12-20",
     "title": "Autonomous Agent Persistence and Activity Dashboard",
     "category": "devops",
@@ -172,11 +178,5 @@
     "title": "Rook Push Notification System & Pocket Web Extraction",
     "category": "app-dev",
     "summary": "Built a push notification system for Rook and implemented web extraction capabilities for the Pocket app."
-  },
-  {
-    "date": "2026-11-13",
-    "title": "Homelab MCP Email Send Tool & Cron/Obsidian Pipeline Fixes",
-    "category": "infra",
-    "summary": "Added an email_send tool to the homelab MCP service with SMTP delivery, recipient blacklist, threading support, HTML bodies, and an agent-origin identity check. Ported email triage into the Obsidian vault with skip-CI commits and a scheduled rebuild, and fixed the out-of-band session summary cron to use a since-last-successful-report cursor so it stops re-reporting the same sessions."
   }
 ]
