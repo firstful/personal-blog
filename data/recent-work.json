@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-24",
+    "title": "Goal-Seek Worker Image Rebuilt — Dormant Project Restarted",
+    "category": "devops",
+    "summary": "Repaired the autonomous project-worker rotation: one project's worker had silently dropped out of the live rotation after its last successful run and its goal store had been contaminated with another project's goals, so it was re-enabled with isolated state and its next planner cycle started on the rebuilt runtime. Rebuilt the shared worker container image and verified it live in-pod — installing the Lean/Lake theorem-proving toolchain via its official installer (the container-registry image name does not exist), plus Go, .NET, Python, Node, and Android platform tools, with a test proof compiling cleanly. Documented one networking caveat: multicast device discovery does not work inside a standard pod, so workers fall back to known-address connections until the fleet moves to host networking."
+  },
+  {
     "date": "2026-12-23",
     "title": "Backup Regression Discovery & Nightly Security Review",
     "category": "infra",
@@ -172,11 +178,5 @@
     "title": "Pocket Android App: Web Render and Web Fetch",
     "category": "app-dev",
     "summary": "Exercised the web_render feature on-device (vc91 build), confirming WebView factory loading and stream completion. Verified telemetry pipeline end-to-end including event batching and flush behavior."
-  },
-  {
-    "date": "2026-11-14",
-    "title": "Rook Push Notification System & Pocket Web Extraction",
-    "category": "app-dev",
-    "summary": "Built a push notification system for Rook and implemented web extraction capabilities for the Pocket app."
   }
 ]
