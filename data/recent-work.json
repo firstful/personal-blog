@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-25",
+    "title": "Cron Fleet Simplification & Nightly Security Remediation",
+    "category": "infra",
+    "summary": "Simplified the scheduled-job fleet by pausing redundant jobs, consolidating overlapping schedules, and removing a stray backup-sync cron file that had been running every 15 minutes under a misleading name. A nightly adversarial security review also found and terminated an unauthenticated file server that had been exposed on the local network, and flagged a websocket endpoint missing an access-control policy plus a degraded IoT bridge service for follow-up."
+  },
+  {
     "date": "2026-12-24",
     "title": "Goal-Seek Worker Image Rebuilt — Dormant Project Restarted",
     "category": "devops",
@@ -172,11 +178,5 @@
     "title": "Email-Sync DMARC-Gated Trusted Sender",
     "category": "infra",
     "summary": "Built and end-to-end verified a DMARC-gated trusted-sender capability for the email-sync service: Go code parses Cloudflare DMARC aggregate reports, maintains a trusted-sender list, and gates inbound email on DMARC alignment."
-  },
-  {
-    "date": "2026-11-16",
-    "title": "Pocket Android App: Web Render and Web Fetch",
-    "category": "app-dev",
-    "summary": "Exercised the web_render feature on-device (vc91 build), confirming WebView factory loading and stream completion. Verified telemetry pipeline end-to-end including event batching and flush behavior."
   }
 ]
