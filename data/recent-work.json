@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-26",
+    "title": "Indefinite-Context Agent Daemon with Auto-Compaction & Webhook Wake",
+    "category": "app-dev",
+    "summary": "Added indefinite-context operation to an autonomous agent daemon: sessions now compact state to persistent storage when turn limits approach and automatically resume in a fresh session, allowing long-running work to continue without manual intervention. Also added an authenticated webhook queue that buffers external event payloads and injects them at turn boundaries (with an interrupt option for urgent events) so the daemon can react to outside signals while running. The changes were pushed with unit-test coverage and a passing CI build."
+  },
+  {
     "date": "2026-12-25",
     "title": "Cron Fleet Simplification & Nightly Security Remediation",
     "category": "infra",
@@ -172,11 +178,5 @@
     "title": "Pocket Config Endpoint, Internal CA & Webview PiP; OOB Session Cursor Fix",
     "category": "app-dev",
     "summary": "Built and verified a pocket-cfg Go endpoint (Argon2id phrase-gated config delivery with rate limiting) plus an internal root CA with wildcard cert and CA download button in the app store, with CI green on both the Go and Android builds. Shipped rounded-corner webview picture-in-picture with zoom-out and tap-to-fullscreen for the Pocket app, verified on-device. Fixed a frozen cursor in the out-of-band session summary cron that had been re-reporting ~349 stale sessions each run."
-  },
-  {
-    "date": "2026-11-17",
-    "title": "Email-Sync DMARC-Gated Trusted Sender",
-    "category": "infra",
-    "summary": "Built and end-to-end verified a DMARC-gated trusted-sender capability for the email-sync service: Go code parses Cloudflare DMARC aggregate reports, maintains a trusted-sender list, and gates inbound email on DMARC alignment."
   }
 ]
