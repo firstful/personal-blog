@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-27",
+    "title": "Self-Hosted Obsidian LiveSync Backend Deployment",
+    "category": "infra",
+    "summary": "Deployed a self-hosted CouchDB backend to support Obsidian LiveSync on the homelab, kept LAN-only and isolated from the existing Git-backed notes vault. Verified the service healthy end-to-end and produced a ready-to-import setup QR/URI so devices can pair to a fresh sync vault without touching the existing repository."
+  },
+  {
     "date": "2026-12-26",
     "title": "Indefinite-Context Agent Daemon with Auto-Compaction & Webhook Wake",
     "category": "app-dev",
@@ -13,9 +19,9 @@
   },
   {
     "date": "2026-12-24",
-    "title": "Goal-Seek Worker Image Rebuilt — Dormant Project Restarted",
+    "title": "Goal-Seek Worker Image Rebuilt \u2014 Dormant Project Restarted",
     "category": "devops",
-    "summary": "Repaired the autonomous project-worker rotation: one project's worker had silently dropped out of the live rotation after its last successful run and its goal store had been contaminated with another project's goals, so it was re-enabled with isolated state and its next planner cycle started on the rebuilt runtime. Rebuilt the shared worker container image and verified it live in-pod — installing the Lean/Lake theorem-proving toolchain via its official installer (the container-registry image name does not exist), plus Go, .NET, Python, Node, and Android platform tools, with a test proof compiling cleanly. Documented one networking caveat: multicast device discovery does not work inside a standard pod, so workers fall back to known-address connections until the fleet moves to host networking."
+    "summary": "Repaired the autonomous project-worker rotation: one project's worker had silently dropped out of the live rotation after its last successful run and its goal store had been contaminated with another project's goals, so it was re-enabled with isolated state and its next planner cycle started on the rebuilt runtime. Rebuilt the shared worker container image and verified it live in-pod \u2014 installing the Lean/Lake theorem-proving toolchain via its official installer (the container-registry image name does not exist), plus Go, .NET, Python, Node, and Android platform tools, with a test proof compiling cleanly. Documented one networking caveat: multicast device discovery does not work inside a standard pod, so workers fall back to known-address connections until the fleet moves to host networking."
   },
   {
     "date": "2026-12-23",
@@ -121,7 +127,7 @@
   },
   {
     "date": "2026-11-28",
-    "title": "Hivemind RTS/MOBA Game — Sim, Server & Replay Renderer",
+    "title": "Hivemind RTS/MOBA Game \u2014 Sim, Server & Replay Renderer",
     "category": "app-dev",
     "summary": "Built out the Hivemind 2.5D isometric RTS/MOBA game project: implemented a Godot C# headless sim with worker neural network and champion AI, a stdlib-only WebSocket game server with streaming and E2E tests, and an MP4 replay renderer with realtime tick cadence, interpretable HUD, event feed, phase banner, and a 2-3 minute summary video mode. Published multiple commits to the Gitea repo including game design docs covering factions, races, match lifecycle, and regicide win conditions. Also completed a full teardown of the slow-inference service, removing its Gitea repo, local tree, cron jobs, and all stale cross-references."
   },
@@ -172,11 +178,5 @@
     "title": "Homelab Dashboard Enhancements & LLM Gateway Auto-Vision",
     "category": "infra",
     "summary": "Shipped wakeable-service and cron-findings widgets plus a full service deprecation plan to the homelab dashboard. Added auto-vision meta-model end-to-end with sample images, and fixed an email MCP shadowing bug restoring tool routing."
-  },
-  {
-    "date": "2026-11-18",
-    "title": "Pocket Config Endpoint, Internal CA & Webview PiP; OOB Session Cursor Fix",
-    "category": "app-dev",
-    "summary": "Built and verified a pocket-cfg Go endpoint (Argon2id phrase-gated config delivery with rate limiting) plus an internal root CA with wildcard cert and CA download button in the app store, with CI green on both the Go and Android builds. Shipped rounded-corner webview picture-in-picture with zoom-out and tap-to-fullscreen for the Pocket app, verified on-device. Fixed a frozen cursor in the out-of-band session summary cron that had been re-reporting ~349 stale sessions each run."
   }
 ]
