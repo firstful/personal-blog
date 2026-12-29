@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-28",
+    "title": "IoT Bridge Recovery & Notes-Sync Configuration Hardening",
+    "category": "infra",
+    "summary": "Recovered a home-automation coordinator bridge that had been crash-looping after its host-level serial-over-TCP daemon silently exited; restarted the daemon, confirmed the endpoint was listening, and cleared the stuck workload so the coordinator reconnected cleanly. Followed up on the self-hosted notes-sync backend deployed the prior day by diagnosing why devices were not pushing notes, regenerating a complete setup configuration that covered all sync settings (the initial one omitted most defaults), and seeding the server-side vault as the authoritative sync source; end-to-end mobile sync verification remained blocked on an app identity prompt and was left staged for manual confirmation."
+  },
+  {
     "date": "2026-12-27",
     "title": "Self-Hosted Obsidian LiveSync Backend Deployment",
     "category": "infra",
@@ -19,9 +25,9 @@
   },
   {
     "date": "2026-12-24",
-    "title": "Goal-Seek Worker Image Rebuilt \u2014 Dormant Project Restarted",
+    "title": "Goal-Seek Worker Image Rebuilt — Dormant Project Restarted",
     "category": "devops",
-    "summary": "Repaired the autonomous project-worker rotation: one project's worker had silently dropped out of the live rotation after its last successful run and its goal store had been contaminated with another project's goals, so it was re-enabled with isolated state and its next planner cycle started on the rebuilt runtime. Rebuilt the shared worker container image and verified it live in-pod \u2014 installing the Lean/Lake theorem-proving toolchain via its official installer (the container-registry image name does not exist), plus Go, .NET, Python, Node, and Android platform tools, with a test proof compiling cleanly. Documented one networking caveat: multicast device discovery does not work inside a standard pod, so workers fall back to known-address connections until the fleet moves to host networking."
+    "summary": "Repaired the autonomous project-worker rotation: one project's worker had silently dropped out of the live rotation after its last successful run and its goal store had been contaminated with another project's goals, so it was re-enabled with isolated state and its next planner cycle started on the rebuilt runtime. Rebuilt the shared worker container image and verified it live in-pod — installing the Lean/Lake theorem-proving toolchain via its official installer (the container-registry image name does not exist), plus Go, .NET, Python, Node, and Android platform tools, with a test proof compiling cleanly. Documented one networking caveat: multicast device discovery does not work inside a standard pod, so workers fall back to known-address connections until the fleet moves to host networking."
   },
   {
     "date": "2026-12-23",
@@ -127,7 +133,7 @@
   },
   {
     "date": "2026-11-28",
-    "title": "Hivemind RTS/MOBA Game \u2014 Sim, Server & Replay Renderer",
+    "title": "Hivemind RTS/MOBA Game — Sim, Server & Replay Renderer",
     "category": "app-dev",
     "summary": "Built out the Hivemind 2.5D isometric RTS/MOBA game project: implemented a Godot C# headless sim with worker neural network and champion AI, a stdlib-only WebSocket game server with streaming and E2E tests, and an MP4 replay renderer with realtime tick cadence, interpretable HUD, event feed, phase banner, and a 2-3 minute summary video mode. Published multiple commits to the Gitea repo including game design docs covering factions, races, match lifecycle, and regicide win conditions. Also completed a full teardown of the slow-inference service, removing its Gitea repo, local tree, cron jobs, and all stale cross-references."
   },
@@ -172,11 +178,5 @@
     "title": "Local LLM Inference Stack on Homelab GPU",
     "category": "mlops",
     "summary": "Installed Ollama 0.40.16 on the homelab server with Vulkan acceleration on the AMD GPU (embeddings verified via /api/embed). Deployed a model-ranking page for the LLM gateway showing composite scores ordered by tier, evidence, score, then name."
-  },
-  {
-    "date": "2026-11-19",
-    "title": "Homelab Dashboard Enhancements & LLM Gateway Auto-Vision",
-    "category": "infra",
-    "summary": "Shipped wakeable-service and cron-findings widgets plus a full service deprecation plan to the homelab dashboard. Added auto-vision meta-model end-to-end with sample images, and fixed an email MCP shadowing bug restoring tool routing."
   }
 ]
