@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-31",
+    "title": "Pocket Changelog Feature & Autonomous App Fixes",
+    "category": "app-dev",
+    "summary": "Shipped a \"What's New\" changelog to the Pocket Android app: on upgrade it reads a bundled release-notes manifest, shows a scrollable dialog of changes since the previously installed version, and records the seen version (with a fail-soft write path and a fresh-install guard). After a static-check fix, the feature landed with passing CI. Autonomous agent workers also landed a handful of small follow-up Pocket fixes the same day — including safer coroutine cancellation handling and a corrected settings write — each merged with passing CI."
+  },
+  {
     "date": "2026-12-30",
     "title": "Self-Pacing Maintenance Scheduler & Lightweight Network-Controller Announce Service",
     "category": "infra",
@@ -31,9 +37,9 @@
   },
   {
     "date": "2026-12-24",
-    "title": "Goal-Seek Worker Image Rebuilt \u2014 Dormant Project Restarted",
+    "title": "Goal-Seek Worker Image Rebuilt — Dormant Project Restarted",
     "category": "devops",
-    "summary": "Repaired the autonomous project-worker rotation: one project's worker had silently dropped out of the live rotation after its last successful run and its goal store had been contaminated with another project's goals, so it was re-enabled with isolated state and its next planner cycle started on the rebuilt runtime. Rebuilt the shared worker container image and verified it live in-pod \u2014 installing the Lean/Lake theorem-proving toolchain via its official installer (the container-registry image name does not exist), plus Go, .NET, Python, Node, and Android platform tools, with a test proof compiling cleanly. Documented one networking caveat: multicast device discovery does not work inside a standard pod, so workers fall back to known-address connections until the fleet moves to host networking."
+    "summary": "Repaired the autonomous project-worker rotation: one project's worker had silently dropped out of the live rotation after its last successful run and its goal store had been contaminated with another project's goals, so it was re-enabled with isolated state and its next planner cycle started on the rebuilt runtime. Rebuilt the shared worker container image and verified it live in-pod — installing the Lean/Lake theorem-proving toolchain via its official installer (the container-registry image name does not exist), plus Go, .NET, Python, Node, and Android platform tools, with a test proof compiling cleanly. Documented one networking caveat: multicast device discovery does not work inside a standard pod, so workers fall back to known-address connections until the fleet moves to host networking."
   },
   {
     "date": "2026-12-23",
@@ -139,7 +145,7 @@
   },
   {
     "date": "2026-11-28",
-    "title": "Hivemind RTS/MOBA Game \u2014 Sim, Server & Replay Renderer",
+    "title": "Hivemind RTS/MOBA Game — Sim, Server & Replay Renderer",
     "category": "app-dev",
     "summary": "Built out the Hivemind 2.5D isometric RTS/MOBA game project: implemented a Godot C# headless sim with worker neural network and champion AI, a stdlib-only WebSocket game server with streaming and E2E tests, and an MP4 replay renderer with realtime tick cadence, interpretable HUD, event feed, phase banner, and a 2-3 minute summary video mode. Published multiple commits to the Gitea repo including game design docs covering factions, races, match lifecycle, and regicide win conditions. Also completed a full teardown of the slow-inference service, removing its Gitea repo, local tree, cron jobs, and all stale cross-references."
   },
@@ -172,11 +178,5 @@
     "title": "Unified Search MCP Tool, Status Dashboard Fix & Cloud Node Diagnosis",
     "category": "devops",
     "summary": "Consolidated email, docs, Obsidian, transcript, and repo search into a unified MCP tool family with FTS5 and hybrid vector/FTS search across five source types, implemented in both the gpu-rag service and MCP server and pushed to Gitea. Fixed an arewefucked status dashboard bug where all incidents displayed 'ongoing since 5m ago' by restoring incident timestamps from the published snapshot across CI runs (commit verified in CI). Diagnosed a cloud-hosted k3s worker node outage caused by a guest-level hang breaking the WireGuard overlay, with recovery pending instance reset. Also excluded inbound email triage sessions from the out-of-band session summary cron and updated the ops docs."
-  },
-  {
-    "date": "2026-11-21",
-    "title": "LLM Gateway Auto-Vision Routing, k3s Pressure Relief & Service Diagnostics",
-    "category": "infra",
-    "summary": "Upgraded the LLM gateway 'auto' metamodel to transparently route image-bearing requests to auto-vision (commit pushed and deployed via staged blue/green swap). Resolved a control-plane resource-pressure incident on the k3s cluster by relieving disk pressure (93% to 52%) and removing 147 orphaned failed pods, tracing the root cause to a resource-pressure feedback loop plus cron churn. Also diagnosed the public blog/dashboard site serving a stale deployment due to an Azure SWA custom-domain binding to an older app (fix identified, pending approval) and reviewed the arewefucked status dashboard, identifying an inverted thermometer marker scale (one-line fix) and a provider-grouping gap in incident chatter."
   }
 ]
