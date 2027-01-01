@@ -1,5 +1,11 @@
 [
   {
+    "date": "2027-01-01",
+    "title": "Goal-Loop Idle-Loop Fix & Evaluator Feedback Wiring",
+    "category": "devops",
+    "summary": "Diagnosed and fixed an autonomous goal-running daemon that was stuck in a no-op planner loop when its task queue emptied, adding a self-directed maintenance-task fallback and a per-task failure breaker with exponential backoff to stop timed-out work from re-dispatching endlessly; fixes were committed, passed CI, and rolled out to the live cluster with post-deploy verification. Separately, patched the agent goal evaluator so it feeds the judge's reason back into the next continuation prompt (instead of silently retrying), with full test-suite validation before merge."
+  },
+  {
     "date": "2026-12-31",
     "title": "Pocket Changelog Feature & Autonomous App Fixes",
     "category": "app-dev",
@@ -172,11 +178,5 @@
     "title": "Declarative Cloudflare IaC, DNS Management & Vault Automation",
     "category": "devops",
     "summary": "Audited and began converting Cloudflare configuration to declarative infrastructure-as-code: created a multi-zone DNS management repo with octoDNS (including a TXT record for custom-domain verification), minted a persistent IaC API token stored as a CI secret, and documented the declarative baseline. Built a nightly Obsidian TODO page generator on the homelab that aggregates the task board and filters to urgent items. Also fixed unescaped download links and stale references on the public resume/portfolio page."
-  },
-  {
-    "date": "2026-11-23",
-    "title": "Unified Search MCP Tool, Status Dashboard Fix & Cloud Node Diagnosis",
-    "category": "devops",
-    "summary": "Consolidated email, docs, Obsidian, transcript, and repo search into a unified MCP tool family with FTS5 and hybrid vector/FTS search across five source types, implemented in both the gpu-rag service and MCP server and pushed to Gitea. Fixed an arewefucked status dashboard bug where all incidents displayed 'ongoing since 5m ago' by restoring incident timestamps from the published snapshot across CI runs (commit verified in CI). Diagnosed a cloud-hosted k3s worker node outage caused by a guest-level hang breaking the WireGuard overlay, with recovery pending instance reset. Also excluded inbound email triage sessions from the out-of-band session summary cron and updated the ops docs."
   }
 ]
